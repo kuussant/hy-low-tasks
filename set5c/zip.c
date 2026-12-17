@@ -19,7 +19,7 @@ ZipReader* zip_open(char *filename) {
     return new_reader;
 }
 
-int read_bytes(FILE *file, void *buff, long off, size_t n) {
+static int read_bytes(FILE *file, void *buff, long off, size_t n) {
     if (fseek(file, off, SEEK_SET) != 0) return 0;
 
     return fread(buff, 1, n, file) == n;
